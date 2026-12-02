@@ -45,7 +45,7 @@ class Student
         int getUnitsCompleted() const;
         std::multimap<Course, char> getCoursesCompleted() const;
         bool isTuitionPaid() const;
-        bool isCourseComplete(std::string coursePrefix, int courseNumber) const;
+        bool isCourseCompleted(const std::string& coursePrefix, int courseNumber) const;
         double calculateGPA() const;
         double billingAmount(double tuitionRate) const;
         void printStudent() const;

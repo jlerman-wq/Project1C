@@ -100,6 +100,32 @@ void StudentList::printAllStudents(double tuitionRate) const
 	{
 		current->getStudent().printStudentInfo(tuitionRate);
 		current = current->getNext();
+		cout << endl;
+	}
+}
+
+void StudentList::printStudentsOnHold(double tuitionRate) const
+{
+	Node* current = first;
+	bool found = false;
+
+	cout << fixed << showpoint << setprecision(2);
+
+	while (current != nullptr)
+	{
+		if (!current->getStudent().isTuitionPaid())
+		{
+			current->getStudent().printStudent();
+			cout << "      Amount Due: $"
+				<< current->getStudent().billingAmount(tuitionRate) << endl;
+			found = true;
+		}
+		current = current->getNext();
+	}
+
+	if (!found)
+	{
+		cout << "There are no students on hold." << endl;
 	}
 }
 
@@ -119,7 +145,7 @@ void StudentList::printStudentsToFile(ofstream& outfile, double tuitionRate) con
 		outfile << "Student Name: " << student.getLastName() << ", "
 			<< student.getFirstName() << '\n';
 		outfile << "Student ID: " << student.getID() << '\n';
-		outfile << "Number of courses enrolled: " << student.getNumberOfCourse()
+		outfile << "Number of courses enrolled: " << student.getNumberOfCourses()
 			<< "\n\n";
 		outfile << "CourseNo  Units  Grade\n";
 
@@ -136,7 +162,7 @@ void StudentList::printStudentsToFile(ofstream& outfile, double tuitionRate) con
 		}
 
 		outfile << "Total number of credit hours: "
-			<< student.getUnitCompleted() << '\n';
+			<< student.getUnitsCompleted() << '\n';
 		if (student.isTuitionPaid())
 		{
 			outfile << fixed << setprecision(2)
@@ -153,31 +179,6 @@ void StudentList::printStudentsToFile(ofstream& outfile, double tuitionRate) con
 		firstStudent = false;
 	}
 	outfile << separator << '\n';
-}
-
-void StudentList::printStudentsOnHold(double tuitionRate) const
-{
-	Node* current = first;
-	bool found = false;
-
-	cout << fixed << showpoint << setprecision(2);
-
-	while (current != nullptr)
-	{
-		if (!current->getStudent().isTuitionPaid())
-		{
-			current->getStudent().printStudent();
-			cout << "      Amount Due: $"
-					<< current->getStudent().billingAmount(tuitionRate) << endl;
-			found = true;
-		}
-		current = current->getNext();
-	}
-
-	if (!found)
-	{
-		cout << "There are no students on hold." << endl;
-	}
 }
 
 void StudentList::clearStudentList()

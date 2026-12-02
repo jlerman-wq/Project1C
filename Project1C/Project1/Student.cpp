@@ -74,12 +74,12 @@ bool Student::isTuitionPaid() const
     return tuitionWasPaid;
 }
 
-bool Student::isCourseComplete(string coursePrefix, int courseNumber) const
+bool Student::isCourseCompleted(const string& coursePrefix, int courseNumber) const
 {
     bool isMatching = false;
 
     for (auto iter = coursesCompleted.begin();
-         iter != coursesCompleted.end(); ++iter)
+        iter != coursesCompleted.end(); ++iter)
     {
         if (iter->first.getCoursePrefix() == coursePrefix &&
             iter->first.getCourseNumber() == courseNumber)
@@ -90,6 +90,7 @@ bool Student::isCourseComplete(string coursePrefix, int courseNumber) const
 
     return isMatching;
 }
+
 
 double Student::calculateGPA() const
 {
@@ -108,7 +109,7 @@ double Student::calculateGPA() const
         else if (grade == 'F') totalGpa += units * 0.0;
     }
 
-    double totalUnits = getUnitCompleted();
+    double totalUnits = getUnitsCompleted();
 
     if (totalUnits == 0.0)
     {
@@ -145,7 +146,7 @@ void Student::printStudentInfo(double tuitionRate) const
             << setw(tuitionWasPaid ? 7 : 8) << (tuitionWasPaid ? string(1, iter->second) : "***") << endl;
     }
     cout << endl;
-    cout << "Total number of credit hours: " << getUnitCompleted() << endl;
+    cout << "Total number of credit hours: " << getUnitsCompleted() << endl;
 
     cout << fixed << showpoint << setprecision(2);
 
@@ -162,6 +163,6 @@ void Student::printStudentInfo(double tuitionRate) const
     }
 
     cout << endl;
-    cout << "-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-" << endl;
+    cout << "-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-" << endl;
 
 }
