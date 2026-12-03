@@ -35,7 +35,8 @@ int main()
 	if (studentList.getNoOfStudents() == 0)
 	{
 		cerr << " => There are no students in the list."
-			<< "\n => Please contact your administrator." << endl;
+			<< "\n => Please contact your administrator."
+			<< endl;
 	}
 	else
 	{

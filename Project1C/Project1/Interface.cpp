@@ -13,14 +13,14 @@
 #include "OutputHandler.h"
 
 #include <cstdlib>
-#include <iomanip>
 #include <iostream>
 #include <string>
+#include <iomanip>
 
 using namespace std;
 
 void runInterface(const CourseList& courseList,
-	StudentList& studentList, double tuitionRate)
+	const StudentList& studentList, double tuitionRate)
 {
 	displayMenu();
 	processChoice(courseList, studentList, tuitionRate);
@@ -42,7 +42,7 @@ void displayMenu()
 }
 
 void processChoice(const CourseList& courseList,
-	StudentList& studentList, double tuitionRate)
+	const StudentList& studentList, double tuitionRate)
 {
 	int choice = 0;
 
@@ -67,14 +67,16 @@ void processChoice(const CourseList& courseList,
 			cin >> studentID;
 			cout << endl;
 
-			studentList.printStudentByID(studentID, tuitionRate);
+			studentList.printStudentByID(
+				studentID, tuitionRate);
 			break;
 		}
 
 		case 3:
 		{
 			string lastName;
-			cout << " => Please enter the student's last name: ";
+			cout << " => Please enter the student's last "
+				"name: ";
 			cin >> lastName;
 			cout << endl;
 
@@ -95,7 +97,8 @@ void processChoice(const CourseList& courseList,
 			cin >> courseNumber;
 			cout << endl;
 
-			studentList.printStudentsByCourse(coursePrefix, courseNumber);
+			studentList.printStudentsByCourse(
+				coursePrefix, courseNumber);
 			break;
 		}
 
@@ -108,12 +111,13 @@ void processChoice(const CourseList& courseList,
 			break;
 
 		case 7:
-			cout << " => Thank you for using the OCC Gradebook."
-				<< "  => Good-bye!" << endl;
+			cout << " => Thank you for using the OCC "
+				"Gradebook.  => Good-bye!" << endl;
 			break;
 
 		default:
-			cout << " => Sorry. That is not a selection." << endl;
+			cout << " => Sorry. That is not a selection."
+				<< endl;
 			break;
 		}
 

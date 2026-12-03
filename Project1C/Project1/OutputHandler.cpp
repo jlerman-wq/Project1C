@@ -48,8 +48,7 @@ void printAllStudentsToFile(
             << "            UNOFFICIAL TRANSCRIPTS\n"
             << "-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-\n\n";
         studentList.printStudentsToFile(outfile, tuitionRate);
-        	
-		
+
         //*********************************************************
         outfile.close();
 

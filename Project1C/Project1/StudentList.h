@@ -8,10 +8,12 @@
 
 	Capstone Lab: Transcripts
 */
+
 #ifndef STUDENTLIST_H
 #define STUDENTLIST_H
 
 #include "Student.h"
+
 #include <string>
 #include <fstream>
 
@@ -47,20 +49,13 @@ public:
 		next = newNext;
 	}
 
-	
-	
 };
 
 class StudentList
 {
-private:
-	Node* first;
-	Node* last;
-	int count;
-
 public:
 	StudentList()
-		: first(nullptr), last(nullptr), count(0) 
+		: first(nullptr), last(nullptr), count(0)
 	{
 	}
 	void addStudent(const Student& student);
@@ -68,11 +63,17 @@ public:
 	void printStudentByID(int id, double tuitionRate) const;
 	void printStudentByName(const std::string& lastName) const;
 	void printStudentsByCourse(const std::string& coursePrefix,
-								int courseNumber) const;
+		int courseNumber) const;
 	void printAllStudents(double tuitionRate) const;
-	void printStudentsToFile(std::ofstream& outfile, double tuitionRate) const;
+	void printStudentsToFile(std::ofstream& outputFile,
+		double tuitionRate) const;
 	void printStudentsOnHold(double tuitionRate) const;
 	void clearStudentList();
 	~StudentList();
+
+private:
+	Node* first;
+	Node* last;
+	int count;
 };
 #endif

@@ -45,7 +45,8 @@ void StudentList::printStudentByID(int id, double tuitionRate) const
 	if (current != nullptr)
 		current->getStudent().printStudentInfo(tuitionRate);
 	else
-		cout << "No students with ID " << id << " found in the list." << endl;
+		cout << "No students with ID " << id
+			<< " found in the list." << endl;
 }
 
 void StudentList::printStudentByName(const string& lastName) const
@@ -65,19 +66,21 @@ void StudentList::printStudentByName(const string& lastName) const
 
 	if (!found)
 	{
-		cout << "No students with last name " << lastName << " is on the list." << endl;
+		cout << "No students with last name " << lastName
+			<< " is on the list." << endl;
 	}
 }
 
 void StudentList::printStudentsByCourse(const string& coursePrefix,
-										int courseNumber) const
+	int courseNumber) const
 {
 	Node* current = first;
 	bool found = false;
 
 	while (current != nullptr)
 	{
-		if (current->getStudent().isCourseCompleted(coursePrefix, courseNumber))
+		if (current->getStudent().isCourseCompleted(
+			coursePrefix, courseNumber))
 		{
 			current->getStudent().printStudent();
 			found = true;
@@ -104,6 +107,66 @@ void StudentList::printAllStudents(double tuitionRate) const
 	}
 }
 
+void StudentList::printStudentsToFile(ofstream& outputFile,
+	double tuitionRate) const
+{
+	const string separator = "-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*"
+		"-*-*-*-*-*-*-*-*-*-*-*-*-*-";
+	Node* current = first;
+
+	while (current != nullptr)
+	{
+		const Student& student = current->getStudent();
+		const auto courses = student.getCoursesCompleted();
+
+		outputFile << "Student Name: "
+			<< student.getLastName() << ", "
+			<< student.getFirstName() << '\n';
+		outputFile << "Student ID: " << student.getID() << '\n';
+		outputFile << "Number of courses enrolled: "
+			<< student.getNumberOfCourses() << "\n\n";
+		outputFile << "CourseNo  Units  Grade\n";
+
+		for (auto courseIterator = courses.begin();
+			 courseIterator != courses.end(); ++courseIterator)
+		{
+			outputFile << courseIterator->first
+				.getCoursePrefix()
+				<< ' '
+				<< courseIterator->first.getCourseNumber()
+				<< setw(5)
+				<< courseIterator->first.getCourseUnits()
+				<< setw(7);
+			if (student.isTuitionPaid())
+				outputFile << courseIterator->second;
+			else
+				outputFile << setw(8) << "***";
+			outputFile << '\n';
+		}
+
+		outputFile << "Total number of credit hours: "
+			<< student.getUnitsCompleted() << '\n';
+		if (student.isTuitionPaid())
+		{
+			outputFile << fixed << setprecision(2)
+				<< "Current Term GPA: "
+				<< student.calculateGPA() << '\n';
+		}
+		else
+		{
+			outputFile << "*** Grades are being held for "
+				"not paying "
+				"the tuition. ***\n";
+			outputFile << fixed << setprecision(2)
+				<< "Amount Due: $"
+				<< student.billingAmount(tuitionRate)
+				<< '\n';
+		}
+		outputFile << '\n' << separator << '\n';
+		current = current->getNext();
+	}
+}
+
 void StudentList::printStudentsOnHold(double tuitionRate) const
 {
 	Node* current = first;
@@ -117,7 +180,8 @@ void StudentList::printStudentsOnHold(double tuitionRate) const
 		{
 			current->getStudent().printStudent();
 			cout << "      Amount Due: $"
-				<< current->getStudent().billingAmount(tuitionRate) << endl;
+				<< current->getStudent().billingAmount(
+					tuitionRate) << endl;
 			found = true;
 		}
 		current = current->getNext();
@@ -129,65 +193,16 @@ void StudentList::printStudentsOnHold(double tuitionRate) const
 	}
 }
 
-void StudentList::printStudentsToFile(ofstream& outfile, double tuitionRate) const
-{
-	const string separator = "-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-";
-	Node* current = first;
-	bool firstStudent = true;
-
-	while (current != nullptr)
-	{
-		const Student& student = current->getStudent();
-		const auto courses = student.getCoursesCompleted();
-
-		if (!firstStudent)
-			outfile << separator << "\n\n";
-		outfile << "Student Name: " << student.getLastName() << ", "
-			<< student.getFirstName() << '\n';
-		outfile << "Student ID: " << student.getID() << '\n';
-		outfile << "Number of courses enrolled: " << student.getNumberOfCourses()
-			<< "\n\n";
-		outfile << "CourseNo  Units  Grade\n";
-
-		for (auto iter = courses.begin(); iter != courses.end(); ++iter)
-		{
-			outfile << iter->first.getCoursePrefix() << ' '
-				<< iter->first.getCourseNumber()
-				<< setw(5) << iter->first.getCourseUnits() << setw(7);
-			if (student.isTuitionPaid())
-				outfile << iter->second;
-			else
-				outfile << setw(8) << "***";
-			outfile << '\n';
-		}
-
-		outfile << "Total number of credit hours: "
-			<< student.getUnitsCompleted() << '\n';
-		if (student.isTuitionPaid())
-		{
-			outfile << fixed << setprecision(2)
-				<< "Current Term GPA: " << student.calculateGPA() << '\n';
-		}
-		else
-		{
-			outfile << "*** Grades are being held for not paying the tuition. ***\n";
-			outfile << fixed << setprecision(2)
-				<< "Amount Due: $" << student.billingAmount(tuitionRate) << '\n';
-		}
-		outfile << '\n';
-		current = current->getNext();
-		firstStudent = false;
-	}
-	outfile << separator << '\n';
-}
-
 void StudentList::clearStudentList()
 {
-	while (first != nullptr)
+	if (first != nullptr)
 	{
-		Node* current = first;
-		first = first->getNext();
-		delete current;
+		while (first != nullptr)
+		{
+			Node* current = first;
+			first = first->getNext();
+			delete current;
+		}
 	}
 
 	last = nullptr;

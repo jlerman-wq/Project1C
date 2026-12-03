@@ -17,8 +17,8 @@
 class Course
 {
 public:
-	Course();
-	void setCourseInfo(const std::string& coursePrefix, int courseNumber, int courseUnits);
+	void setCourseInfo(const std::string& coursePrefix,
+		int courseNumber, int courseUnits);
 
 	std::string getCoursePrefix() const;
 	int getCourseNumber() const;
@@ -28,8 +28,8 @@ public:
 
 private:
 	std::string coursePrefix;
-	int courseNumber;
-	int courseUnits;
+	int courseNumber = 0;
+	int courseUnits = 0;
 };
 
 #endif

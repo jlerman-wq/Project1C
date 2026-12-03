@@ -15,7 +15,7 @@
 
 using namespace std;
 
-void Student::setStudent(Student otherStudent)
+void Student::setStudent(const Student& otherStudent)
 {
     studentID = otherStudent.studentID;
     firstName = otherStudent.firstName;
@@ -55,10 +55,10 @@ int Student::getUnitsCompleted() const
 {
     int totalUnits = 0;
 
-    for (auto iter = coursesCompleted.begin();
-         iter != coursesCompleted.end(); ++iter)
+    for (auto courseIterator = coursesCompleted.begin();
+         courseIterator != coursesCompleted.end(); ++courseIterator)
     {
-        totalUnits += iter->first.getCourseUnits();
+        totalUnits += courseIterator->first.getCourseUnits();
     }
 
     return totalUnits;
@@ -74,33 +74,38 @@ bool Student::isTuitionPaid() const
     return tuitionWasPaid;
 }
 
-bool Student::isCourseCompleted(const string& coursePrefix, int courseNumber) const
+bool Student::isCourseCompleted(const string& coursePrefix,
+                                int courseNumber) const
 {
-    bool isMatching = false;
-
-    for (auto iter = coursesCompleted.begin();
-        iter != coursesCompleted.end(); ++iter)
+    if (numberOfCourses == 0)
     {
-        if (iter->first.getCoursePrefix() == coursePrefix &&
-            iter->first.getCourseNumber() == courseNumber)
-        {
-            isMatching = true;
-        }
+        return false;
     }
+    else
+    {
+        for (auto courseIterator = coursesCompleted.begin();
+             courseIterator != coursesCompleted.end(); ++courseIterator)
+        {
+            if (courseIterator->first.getCoursePrefix() == coursePrefix &&
+                courseIterator->first.getCourseNumber() == courseNumber)
+            {
+                return true;
+            }
+        }
 
-    return isMatching;
+        return false;
+    }
 }
-
 
 double Student::calculateGPA() const
 {
     double totalGpa = 0.0;
 
-    for (auto iter = coursesCompleted.begin();
-         iter != coursesCompleted.end(); ++iter)
+    for (auto courseIterator = coursesCompleted.begin();
+         courseIterator != coursesCompleted.end(); ++courseIterator)
     {
-        int units = iter->first.getCourseUnits();
-        char grade = iter->second;
+        int units = courseIterator->first.getCourseUnits();
+        char grade = courseIterator->second;
 
         if (grade == 'A') totalGpa += units * 4.0;
         else if (grade == 'B') totalGpa += units * 3.0;
@@ -126,27 +131,34 @@ double Student::billingAmount(double tuitionRate) const
 
 void Student::printStudent() const
 {
-    cout << getID() << " - " << getLastName() << ", " << getFirstName() << endl;
+    cout << getID() << " - " << getLastName() << ", "
+         << getFirstName() << endl;
 }
 
 void Student::printStudentInfo(double tuitionRate) const
 {
-    cout << "Student Name: " << getLastName() << ", " << getFirstName() << endl;
-    cout << "Student ID: " << getID() << endl;
-    cout << "Number of courses completed: " << coursesCompleted.size() << endl << endl;
+    cout << "Student Name: " << getLastName() << ", "
+         << getFirstName() << endl
+         << "Student ID: " << getID() << endl
+         << "Number of courses completed: " << coursesCompleted.size()
+         << endl << endl;
 
     cout << "CourseNo   Units   Grade" << endl;
 
-    for (auto iter = coursesCompleted.begin();
-        iter != coursesCompleted.end(); ++iter)
+    for (auto courseIterator = coursesCompleted.begin();
+        courseIterator != coursesCompleted.end(); ++courseIterator)
     {
-        cout << left << setw(10) << (iter->first.getCoursePrefix() + " " +
-            to_string(iter->first.getCourseNumber()))
-            << right << setw(3) << iter->first.getCourseUnits()
-            << setw(tuitionWasPaid ? 7 : 8) << (tuitionWasPaid ? string(1, iter->second) : "***") << endl;
+        cout << left << setw(10)
+             << (courseIterator->first.getCoursePrefix() + " " +
+                 to_string(courseIterator->first.getCourseNumber()))
+             << right << setw(3) << courseIterator->first.getCourseUnits()
+             << setw(tuitionWasPaid ? 7 : 8)
+             << (tuitionWasPaid
+                 ? string(1, courseIterator->second) : "***") << endl;
     }
     cout << endl;
-    cout << "Total number of credit hours: " << getUnitsCompleted() << endl;
+    cout << "Total number of credit hours: "
+         << getUnitsCompleted() << endl;
 
     cout << fixed << showpoint << setprecision(2);
 
@@ -162,7 +174,7 @@ void Student::printStudentInfo(double tuitionRate) const
         cout << "Amount Due: $" << billingAmount(tuitionRate) << endl;
     }
 
-    cout << endl;
-    cout << "-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-" << endl;
-
+    cout << endl
+         << "-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-"
+         << endl;
 }
