@@ -34,7 +34,7 @@ public:
 		return student;
 	}
 
-	Node* getNext() const
+	Node* getNext() const // this isnt of type student, if this is constant it cant modify node. 
 	{
 		return next;
 	}
