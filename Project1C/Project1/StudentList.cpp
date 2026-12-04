@@ -10,6 +10,7 @@
 */
 
 #include "StudentList.h"
+
 #include <iostream>
 #include <iomanip>
 
@@ -45,7 +46,8 @@ void StudentList::printStudentByID(int id, double tuitionRate) const
 	if (current != nullptr)
 		current->getStudent().printStudentInfo(tuitionRate);
 	else
-		cout << "No students with ID " << id << " found in the list." << endl;
+		cout << "No students with ID " << id
+			<< " found in the list." << endl;
 }
 
 void StudentList::printStudentByName(const string& lastName) const
@@ -65,19 +67,21 @@ void StudentList::printStudentByName(const string& lastName) const
 
 	if (!found)
 	{
-		cout << "No students with last name " << lastName << " is on the list." << endl;
+		cout << "No students with last name " << lastName
+			<< " is on the list." << endl;
 	}
 }
 
 void StudentList::printStudentsByCourse(const string& coursePrefix,
-										int courseNumber) const
+	int courseNumber) const
 {
 	Node* current = first;
 	bool found = false;
 
 	while (current != nullptr)
 	{
-		if (current->getStudent().isCourseCompleted(coursePrefix, courseNumber))
+		if (current->getStudent().isCourseCompleted(
+			coursePrefix, courseNumber))
 		{
 			current->getStudent().printStudent();
 			found = true;
@@ -104,34 +108,11 @@ void StudentList::printAllStudents(double tuitionRate) const
 	}
 }
 
-void StudentList::printStudentsOnHold(double tuitionRate) const
+void StudentList::printStudentsToFile(ofstream& outfile,
+	double tuitionRate) const
 {
-	Node* current = first;
-	bool found = false;
-
-	cout << fixed << showpoint << setprecision(2);
-
-	while (current != nullptr)
-	{
-		if (!current->getStudent().isTuitionPaid())
-		{
-			current->getStudent().printStudent();
-			cout << "      Amount Due: $"
-				<< current->getStudent().billingAmount(tuitionRate) << endl;
-			found = true;
-		}
-		current = current->getNext();
-	}
-
-	if (!found)
-	{
-		cout << "There are no students on hold." << endl;
-	}
-}
-
-void StudentList::printStudentsToFile(ofstream& outfile, double tuitionRate) const
-{
-	const string separator = "-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-";
+	const string separator =
+		"-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-";
 	Node* current = first;
 	bool firstStudent = true;
 
@@ -145,7 +126,8 @@ void StudentList::printStudentsToFile(ofstream& outfile, double tuitionRate) con
 		outfile << "Student Name: " << student.getLastName() << ", "
 			<< student.getFirstName() << '\n';
 		outfile << "Student ID: " << student.getID() << '\n';
-		outfile << "Number of courses enrolled: " << student.getNumberOfCourses()
+		outfile << "Number of courses enrolled: "
+			<< student.getNumberOfCourses()
 			<< "\n\n";
 		outfile << "CourseNo  Units  Grade\n";
 
@@ -170,26 +152,56 @@ void StudentList::printStudentsToFile(ofstream& outfile, double tuitionRate) con
 		}
 		else
 		{
-			outfile << "*** Grades are being held for not paying the tuition. ***\n";
+			outfile << "*** Grades are being held for not paying "
+				<< "the tuition. ***\n";
 			outfile << fixed << setprecision(2)
-				<< "Amount Due: $" << student.billingAmount(tuitionRate) << '\n';
+				<< "Amount Due: $"
+				<< student.billingAmount(tuitionRate) << '\n';
 		}
 		outfile << '\n';
 		current = current->getNext();
 		firstStudent = false;
 	}
-	outfile << separator << '\n';
+	if (!firstStudent)
+		outfile << separator << '\n';
+}
+
+void StudentList::printStudentsOnHold(double tuitionRate) const
+{
+	Node* current = first;
+	bool found = false;
+
+	cout << fixed << showpoint << setprecision(2);
+
+	while (current != nullptr)
+	{
+		if (!current->getStudent().isTuitionPaid())
+		{
+			current->getStudent().printStudent();
+			cout << "    Amount Due: $"
+				<< current->getStudent().billingAmount(tuitionRate) << endl;
+			found = true;
+		}
+		current = current->getNext();
+	}
+
+	if (!found)
+	{
+		cout << "There are no students on hold." << endl;
+	}
 }
 
 void StudentList::clearStudentList()
 {
-	while (first != nullptr)
+	if (first != nullptr)
 	{
-		Node* current = first;
-		first = first->getNext();
-		delete current;
+		while (first != nullptr)
+		{
+			Node* current = first;
+			first = first->getNext();
+			delete current;
+		}
 	}
-
 	last = nullptr;
 	count = 0;
 }
