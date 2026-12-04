@@ -20,6 +20,7 @@ class CourseList
 {
 public:
 	void addCourse(const Course& course);
+
 	void printCourses() const;
 
 private:
