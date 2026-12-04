@@ -12,15 +12,14 @@
 #include "Interface.h"
 #include "OutputHandler.h"
 
-#include <cstdlib>
-#include <iomanip>
 #include <iostream>
 #include <string>
+#include <iomanip>
 
 using namespace std;
 
 void runInterface(const CourseList& courseList,
-	StudentList& studentList, double tuitionRate)
+	const StudentList& studentList, double tuitionRate)
 {
 	displayMenu();
 	processChoice(courseList, studentList, tuitionRate);
@@ -42,7 +41,7 @@ void displayMenu()
 }
 
 void processChoice(const CourseList& courseList,
-	StudentList& studentList, double tuitionRate)
+	const StudentList& studentList, double tuitionRate)
 {
 	int choice = 0;
 

@@ -70,7 +70,8 @@ public:
 	void printStudentsByCourse(const std::string& coursePrefix,
 								int courseNumber) const;
 	void printAllStudents(double tuitionRate) const;
-	void printStudentsToFile(std::ofstream& outfile, double tuitionRate) const;
+	void printStudentsToFile(std::ofstream& outfile, 
+		double tuitionRate) const;
 	void printStudentsOnHold(double tuitionRate) const;
 	void clearStudentList();
 	~StudentList();

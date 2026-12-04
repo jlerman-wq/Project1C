@@ -19,7 +19,7 @@
 
 using namespace std;
 
-void createLists(ifstream& infile,	
+void createLists(ifstream& infile,
 	StudentList& studentList, CourseList& courseList,
 	double& tuitionRate)
 {
@@ -38,7 +38,6 @@ void createLists(ifstream& infile,
 	char grade = 'I';
 
 	Course courseTemp;
-	
 
 	infile >> id;
 
@@ -47,26 +46,26 @@ void createLists(ifstream& infile,
 		//*********************************************************
 		// Write your implementation here.
 		//*********************************************************
-		string firstName, lastName;
 		infile >> firstName >> lastName >> isPaid >> noOfCourses;
 
-		bool isTuitionPaid = (isPaid == 'Y');
+		isTuitionPaid = (isPaid == 'Y');
 
 		multimap<Course, char> coursesCompleted;
 
-		int courseNumber = 0;
-		int units = 0;
-		char grade = 'F';
-
-		for (int i = 0; i < noOfCourses; ++i)
+		for (int courseIndex = 0; courseIndex < noOfCourses;
+			++courseIndex)
 		{
-			infile >> coursePrefix >> courseNumber >> units >> grade;
-			courseTemp.setCourseInfo(coursePrefix, courseNumber, units);
+			infile >> coursePrefix >> courseNumber
+				>> units >> grade;
+			courseTemp.setCourseInfo(
+				coursePrefix, courseNumber, units);
 			courseList.addCourse(courseTemp);
-			coursesCompleted.insert(make_pair(courseTemp, grade));
+			coursesCompleted.insert(
+				make_pair(courseTemp, grade));
 		}
 
-		Student newStudent(id, firstName, lastName, isTuitionPaid, coursesCompleted);
+		Student newStudent(id, firstName, lastName, isTuitionPaid,
+			coursesCompleted);
 		studentList.addStudent(newStudent);
 		infile >> id;
 

@@ -1,5 +1,5 @@
 /*
-    Lerman, Josh (Team Leader)
+	Lerman, Josh (Team Leader)
 	Craft, Mike // Member 2
 	Nguyen, David // Member 3
 
@@ -21,8 +21,8 @@
 const double TUITION_RATE = 350.0;
 
 void createLists(std::ifstream& infile,
-    StudentList& studentList, CourseList& courseList,
-    double& tuitionRate);
+	StudentList& studentList, CourseList& courseList,
+	double& tuitionRate);
 
 void readData(const std::string& fileName,
 	StudentList& studentList, CourseList& courseList,

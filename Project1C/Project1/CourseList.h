@@ -12,16 +12,19 @@
 #ifndef COURSELIST_H
 #define COURSELIST_H
 
-#include <set>
 #include "Course.h"
+
+#include <set>
 
 class CourseList
 {
-private:
-	std::set<Course> courses;
 public:
 	void addCourse(const Course& course);
+
 	void printCourses() const;
+
+private:
+	std::set<Course> courses;
 };
 
 #endif

@@ -12,12 +12,10 @@
 #include "CourseList.h"
 #include "StudentList.h"
 #include "InputHandler.h"
-#include "OutputHandler.h"
 #include "Interface.h"
 
 #include <string>
 #include <iomanip>
-#include <iostream>
 
 using namespace std;
 
@@ -39,7 +37,6 @@ int main()
 	}
 	else
 	{
-		cout << fixed << showpoint << setprecision(2);
 		runInterface(courseList, studentList, tuitionRate);
 	}
 

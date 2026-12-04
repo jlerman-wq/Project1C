@@ -8,19 +8,25 @@
 
 	Capstone Lab: Transcripts
 */
+
 #include "CourseList.h"
+
 #include <iostream>
+
+using namespace std;
 
 void CourseList::addCourse(const Course& course)
 {
 	courses.insert(course);
 }
+
 void CourseList::printCourses() const
 {
-	std::cout << "Courses in student records:" << std::endl << std::endl;
+	cout << "Courses in student records:" << endl << endl;
 	for (const auto& course : courses)
 	{
-		std::cout << "     " << course.getCoursePrefix() << " " << course.getCourseNumber() << std::endl;
+		cout << "     " << course.getCoursePrefix() << " "
+			<< course.getCourseNumber() << endl;
 	}
-	std::cout << std::endl;
+	cout << endl;
 }

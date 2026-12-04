@@ -1,0 +1,458 @@
+﻿17 matches found: 
+<match path=C:\Users\drago\OneDrive\Documents\GitHub\Project1C\Project1C\Project1\InputHandler.h>
+    File: `Project1C/Project1/InputHandler.h`
+```c++
+/*
+    Lerman, Josh (Team Leader)
+	Craft, Mike // Member 2
+	Nguyen, David // Member 3
+
+	Fall 2026
+	CS A250 - C++ 2
+
+	Capstone Lab: Transcripts
+*/
+
+#ifndef INPUTHANDLER_H
+#define INPUTHANDLER_H
+
+#include "CourseList.h"
+#include "StudentList.h"
+
+#include <iostream>
+#include <fstream>
+
+const double TUITION_RATE = 350.0;
+
+void createLists(std::ifstream& infile,
+    StudentList& studentList, CourseList& courseList,
+    double& tuitionRate);
+
+void readData(const std::string& fileName,
+	StudentList& studentList, CourseList& courseList,
+	double& tuitionRate);
+
+#endif
+```
+</match>
+<match path=C:\Users\drago\OneDrive\Documents\GitHub\Project1C\Project1C\Project1\InputHandler.cpp>
+    File: `Project1C/Project1/InputHandler.cpp`
+```c++
+/*
+	Lerman, Josh (Team Leader)
+	Craft, Mike // Member 2
+	Nguyen, David // Member 3
+
+	Fall 2026
+	CS A250 - C++ 2
+
+	Capstone Lab: Transcripts
+*/
+
+#include "InputHandler.h"
+
+#include "Course.h"
+#include "Student.h"
+
+#include <string>
+#include <map>
+
+using namespace std;
+
+void createLists(ifstream& infile,	
+	StudentList& studentList, CourseList& courseList,
+	double& tuitionRate)
+{
+	/*...*/
+}
+
+void readData(const string& fileName,
+	StudentList& studentList, CourseList& courseList,
+	double& tuitionRate)
+{
+	/*...*/}
+```
+</match>
+<match path=C:\Users\drago\OneDrive\Documents\GitHub\Project1C\Project1C\Project1\StudentList.cpp>
+    File: `Project1C/Project1/StudentList.cpp`
+```c++
+/*
+	Lerman, Josh (Team Leader)
+	Craft, Mike // Member 2
+	Nguyen, David // Member 3
+
+	Fall 2026
+	CS A250 - C++ 2
+
+	Capstone Lab: Transcripts
+*/
+
+#include "StudentList.h"
+#include <iostream>
+#include <iomanip>
+
+using namespace std;
+
+void StudentList::addStudent(const Student& student)
+{
+	/*...*/
+}
+
+int StudentList::getNoOfStudents() const
+{
+	/*...*/
+}
+
+void StudentList::printStudentByID(int id, double tuitionRate) const
+{
+	/*...*/
+}
+
+void StudentList::printStudentByName(const string& lastName) const
+{
+	/*...*/
+}
+
+void StudentList::printStudentsByCourse(const string& coursePrefix,
+										int courseNumber) const
+{
+	/*...*/
+}
+
+void StudentList::printAllStudents(double tuitionRate) const
+{
+	/*...*/
+}
+
+void StudentList::printStudentsOnHold(double tuitionRate) const
+{
+	/*...*/
+}
+
+void StudentList::printStudentsToFile(ofstream& outfile, double tuitionRate) const
+/*...*/
+```
+</match>
+<match path=C:\Users\drago\OneDrive\Documents\GitHub\Project1C\Project1C\Project1\Main.cpp>
+    File: `Project1C/Project1/Main.cpp`
+```c++
+/*
+	Lerman, Josh (Team Leader)
+	Craft, Mike // Member 2
+	Nguyen, David // Member 3
+
+	Fall 2026
+	CS A250 - C++ 2
+
+	Capstone Lab: Transcripts
+*/
+
+#include "CourseList.h"
+#include "StudentList.h"
+#include "InputHandler.h"
+#include "OutputHandler.h"
+#include "Interface.h"
+
+#include <string>
+#include <iomanip>
+#include <iostream>
+
+using namespace std;
+
+// Database
+const string STUDENT_DATA = "student_data.txt";
+
+int main()
+{
+	/*...*/
+}
+
+```
+</match>
+<match path=C:\Users\drago\OneDrive\Documents\GitHub\Project1C\Project1C\Project1\Main.cpp>
+    // Lines 26 to 49
+</match>
+<match path=C:\Users\drago\OneDrive\Documents\GitHub\Project1C\Project1C\Project1\OutputHandler.cpp>
+    File: `Project1C/Project1/OutputHandler.cpp`
+```c++
+/*
+    Lerman, Josh (Team Leader)
+	Craft, Mike // Member 2
+	Nguyen, David // Member 3
+
+	Fall 2026
+	CS A250 - C++ 2
+
+	Capstone Lab: Transcripts
+*/
+
+#include "OutputHandler.h"
+
+#include "Course.h"
+#include "Student.h"
+
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <iomanip>
+
+using namespace std;
+
+void printAllStudentsToFile(
+    const StudentList& studentList, double tuitionRate)
+{
+		/*...*/}
+```
+</match>
+<match path=C:\Users\drago\OneDrive\Documents\GitHub\Project1C\Project1C\Project1\Course.h>
+    File: `Project1C/Project1/Course.h`
+```c++
+/*
+	Lerman, Josh (Team Leader)
+	Craft, Mike // Member 2
+	Nguyen, David // Member 3
+
+	Fall 2026
+	CS A250 - C++ 2
+
+	Capstone Lab: Transcripts
+*/
+
+#ifndef COURSE_H
+#define COURSE_H
+
+#include <string>
+
+class Course
+{
+public:
+	Course();
+	void setCourseInfo(const std::string& coursePrefix, int courseNumber, int courseUnits);
+
+	std::string getCoursePrefix() const;
+	int getCourseNumber() const;
+	int getCourseUnits() const;
+
+	bool operator<(const Course& otherCourse) const;
+
+private:
+	std::string coursePrefix;
+	int courseNumber;
+	int courseUnits;
+};
+
+#endif
+
+```
+</match>
+<match path=C:\Users\drago\OneDrive\Documents\GitHub\Project1C\Project1C\Project1\StudentList.h>
+    // Lines 53 to 77
+</match>
+<match path=C:\Users\drago\OneDrive\Documents\GitHub\Project1C\Project1C\Project1\StudentList.h>
+    // Lines 53 to 77
+</match>
+<match path=C:\Users\drago\OneDrive\Documents\GitHub\Project1C\Project1C\Project1\Student.cpp>
+    File: `Project1C/Project1/Student.cpp`
+```c++
+/*
+	Lerman, Josh (Team Leader)
+	Craft, Mike // Member 2
+	Nguyen, David // Member 3
+
+	Fall 2026
+	CS A250 - C++ 2
+
+	Capstone Lab: Transcripts
+*/
+
+#include "Student.h"
+#include <iostream>
+#include <iomanip>
+
+using namespace std;
+
+void Student::setStudent(Student otherStudent)
+{
+    /*...*/
+}
+
+int Student::getID() const
+{
+    /*...*/
+}
+
+string Student::getFirstName() const
+{
+    /*...*/
+}
+
+string Student::getLastName() const
+{
+    /*...*/
+}
+
+void Student::getName(string& first, string& last) const
+{
+    /*...*/
+}
+
+int Student::getNumberOfCourses() const
+{
+    /*...*/
+}
+
+int Student::getUnitsCompleted() const
+{
+    /*...*/
+}
+
+multimap<Course, char> Student::getCoursesCompleted() const
+{
+    /*...*/
+}
+
+bool Student::isTuitionPaid() const
+{
+    /*...*/
+}
+
+bool Student::isCourseCompleted(const string& coursePrefix, int courseNumber) const
+{
+    /*...*/
+```
+</match>
+<match path=C:\Users\drago\OneDrive\Documents\GitHub\Project1C\Project1C\Project1\Student.h>
+    File: `Project1C/Project1/Student.h`
+```c++
+/*
+	Lerman, Josh (Team Leader)
+	Craft, Mike // Member 2
+	Nguyen, David // Member 3
+
+	Fall 2026
+	CS A250 - C++ 2
+
+	Capstone Lab: Transcripts
+*/
+
+#ifndef STUDENT_H
+#define STUDENT_H
+
+#include <map>
+#include <string>
+#include "Course.h"
+
+
+class Student
+{
+/*...*/
+};
+
+#endif 
+```
+</match>
+<match path=C:\Users\drago\OneDrive\Documents\GitHub\Project1C\Project1C\Project1\Student.h>
+    // Lines 51 to 62
+</match>
+<match path=C:\Users\drago\OneDrive\Documents\GitHub\Project1C\Project1C\Project1\Course.cpp>
+    File: `Project1C/Project1/Course.cpp`
+```c++
+/*
+	Lerman, Josh (Team Leader)
+	Craft, Mike // Member 2
+	Nguyen, David // Member 3
+
+	Fall 2026
+	CS A250 - C++ 2
+
+	Capstone Lab: Transcripts
+*/
+#include "Course.h"
+#include <string>
+
+Course::Course() : coursePrefix(""), courseNumber(0), courseUnits(0) {}
+void Course::setCourseInfo(const std::string& coursePrefix, int courseNumber, int courseUnits)
+{
+	/*...*/
+}
+std::string Course::getCoursePrefix() const
+{
+	/*...*/
+}	
+int Course::getCourseNumber() const
+{
+	/*...*/
+}
+int Course::getCourseUnits() const
+{
+	/*...*/
+}
+bool Course::operator<(const Course& otherCourse) const
+{
+	/*...*/}
+```
+</match>
+<match path=C:\Users\drago\OneDrive\Documents\GitHub\Project1C\Project1C\Project1\Interface.h>
+    File: `Project1C/Project1/Interface.h`
+```c
+/*
+	Lerman, Josh (Team Leader)
+	Craft, Mike // Member 2
+	Nguyen, David // Member 3
+
+	Fall 2026
+	CS A250 - C++ 2
+
+	Capstone Lab: Transcripts
+*/
+#ifndef INTERFACE_H
+#define INTERFACE_H
+
+#include "CourseList.h"
+#include "StudentList.h"
+
+void runInterface(const CourseList& courseList, StudentList& studentList, double tuitionRate);
+
+void displayMenu();
+
+void processChoice(const CourseList& courseList, StudentList& studentList, double tuitionRate);
+
+
+#endif
+```
+</match>
+<match path=C:\Users\drago\OneDrive\Documents\GitHub\Project1C\Project1C\Project1\Interface.h>
+    File: `Project1C/Project1/Interface.h`
+```c
+/*
+	Lerman, Josh (Team Leader)
+	Craft, Mike // Member 2
+	Nguyen, David // Member 3
+
+	Fall 2026
+	CS A250 - C++ 2
+
+	Capstone Lab: Transcripts
+*/
+#ifndef INTERFACE_H
+#define INTERFACE_H
+
+#include "CourseList.h"
+#include "StudentList.h"
+
+void runInterface(const CourseList& courseList, StudentList& studentList, double tuitionRate);
+
+void displayMenu();
+
+void processChoice(const CourseList& courseList, StudentList& studentList, double tuitionRate);
+
+
+#endif
+```
+</match>
+<match path=C:\Users\drago\OneDrive\Documents\GitHub\Project1C\Project1C\Project1\Interface.cpp>
+    // Lines 21 to 42
+</match>
+<match path=C:\Users\drago\OneDrive\Documents\GitHub\Project1C\Project1C\Project1\Interface.cpp>
+    // Lines 46 to 90
+</match>
